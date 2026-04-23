@@ -1,0 +1,58 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: shoppulse-backend
+
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/shoppulse}
+
+  data.redis:
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: shoppulse-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:shoppulse-dev-secret-key-change-in-production-minimum-256-bits-long}
+    expiration-ms: 86400000
+    refresh-expiration-ms: 604800000
+
+  ai:
+    anthropic-api-key: ${ANTHROPIC_API_KEY:}
+    model: claude-sonnet-4-6-20250514
+
+  marketplace:
+    shopify:
+      client-id: ${SHOPIFY_CLIENT_ID:}
+      client-secret: ${SHOPIFY_CLIENT_SECRET:}
+    amazon:
+      client-id: ${AMAZON_CLIENT_ID:}
+      client-secret: ${AMAZON_CLIENT_SECRET:}
+      refresh-token: ${AMAZON_REFRESH_TOKEN:}
+
+  firebase:
+    credentials-path: ${FIREBASE_CREDENTIALS_PATH:}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /api-docs
+
+logging:
+  level:
+    com.shoppulse: DEBUG
+    org.springframework.security: INFO
